@@ -1,0 +1,22 @@
+{
+  "scenarioName": "order-lifecycle",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "PAID",
+  "request": {
+    "method": "GET",
+    "urlPath": "/orchestrator/orders/status",
+    "queryParameters": {
+      "orderId": { "matches": ".+" }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": {
+      "orderId": "{{request.query.orderId}}",
+      "status": "NEW"
+    },
+    "transformers": ["response-template"]
+  }
+}
+

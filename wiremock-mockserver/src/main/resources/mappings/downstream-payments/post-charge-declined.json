@@ -1,0 +1,19 @@
+{
+  "priority": 10,
+  "request": {
+    "method": "POST",
+    "urlPath": "/payments/charge",
+    "queryParameters": {
+      "paymentResult": { "equalTo": "declined" }
+    }
+  },
+  "response": {
+    "status": 402,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": {
+      "status": "declined",
+      "reason": "Insufficient funds"
+    }
+  }
+}
+

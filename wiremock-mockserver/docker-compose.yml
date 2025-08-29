@@ -1,0 +1,17 @@
+version: "3.9"
+services:
+  wiremock:
+    build: .
+    image: wiremock-mockserver:local
+    ports:
+      - "8080:8080"
+    environment:
+      - MOCK_PORT=8080
+    volumes:
+      - ./src/main/resources:/app/resources:ro
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/__admin/mappings"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+

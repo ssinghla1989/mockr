@@ -1,0 +1,10 @@
+{
+  "userId": "{{parameters.userId}}",
+  "createdAt": "{{parameters.createdAt}}",
+  "profile": {
+    "firstName": "{{randomValue type='ALPHANUMERIC' length=6}}",
+    "lastName": "{{randomValue type='ALPHANUMERIC' length=8}}",
+    "email": "user+{{randomValue type='NUMERIC' length=5}}@example.com"
+  }
+}
+

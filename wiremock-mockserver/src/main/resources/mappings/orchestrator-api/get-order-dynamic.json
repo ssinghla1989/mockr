@@ -1,0 +1,23 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPathPattern": "/orchestrator/orders/([a-zA-Z0-9-]+)/dynamic"
+  },
+  "response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": {
+      "orderId": "{{request.pathSegments.[2]}}",
+      "scenario": "{{scenario}}",
+      "now": "{{now format='yyyy-MM-dd'T'HH:mm:ssXXX' timezone='UTC'}}",
+      "trackingNumber": "TRK-{{randomValue length=8 type='ALPHANUMERIC'}}",
+      "echo": {
+        "query": "{{{jsonPath request.query '*'}}}",
+        "headers": "{{{jsonPath request.headers '*'}}}",
+        "method": "{{request.method}}"
+      }
+    },
+    "transformers": ["response-template", "dynamic-response-transformer"]
+  }
+}
+

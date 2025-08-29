@@ -1,0 +1,14 @@
+{
+  "priority": 10,
+  "request": {
+    "method": "GET",
+    "urlPath": "/examples/fault",
+    "queryParameters": {
+      "fault": { "equalTo": "true" }
+    }
+  },
+  "response": {
+    "fault": "EMPTY_RESPONSE"
+  }
+}
+

@@ -1,0 +1,16 @@
+{
+  "request": {
+    "method": "POST",
+    "urlPath": "/shipping/ship"
+  },
+  "response": {
+    "status": 200,
+    "fixedDelayMilliseconds": 3000,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": {
+      "status": "queued",
+      "etaSeconds": 300
+    }
+  }
+}
+

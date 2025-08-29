@@ -1,0 +1,13 @@
+{
+  "request": {
+    "method": "ANY",
+    "urlPath": "/examples/echo"
+  },
+  "response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json" },
+    "body": "{\n  \"method\": \"{{request.method}}\",\n  \"path\": \"{{request.path}}\",\n  \"query\": {{{json request.query}}},\n  \"headers\": {{{json request.headers}}},\n  \"body\": {{#if (isJson request.body)}}{{{request.body}}}{{else}}\"{{request.body}}\"{{/if}}\n}",
+    "transformers": ["response-template"]
+  }
+}
+

@@ -1,0 +1,19 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPath": "/examples/random-user"
+  },
+  "response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json" },
+    "bodyFileName": "samples/user-profile-template.json",
+    "transformers": ["response-template"],
+    "transformerParameters": {
+      "parameters": {
+        "userId": "{{randomValue type='UUID'}}",
+        "createdAt": "{{now format='yyyy-MM-dd'T'HH:mm:ssXXX' timezone='UTC'}}"
+      }
+    }
+  }
+}
+

@@ -1,0 +1,8 @@
+server:
+  port: 8080
+
+wiremock:
+  root-dir: src/main/resources
+  proxy-base: ""
+
+

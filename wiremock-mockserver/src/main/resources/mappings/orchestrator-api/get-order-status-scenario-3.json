@@ -1,0 +1,21 @@
+{
+  "scenarioName": "order-lifecycle",
+  "requiredScenarioState": "FULFILLED",
+  "request": {
+    "method": "GET",
+    "urlPath": "/orchestrator/orders/status",
+    "queryParameters": {
+      "orderId": { "matches": ".+" }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": {
+      "orderId": "{{request.query.orderId}}",
+      "status": "FULFILLED"
+    },
+    "transformers": ["response-template"]
+  }
+}
+
